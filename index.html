@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - F&B & Digital Marketing Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            padding: 50px 0;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            margin: 20px 0;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            position: absolute;
+            left: -8px;
+            top: 5px;
+        }
+
+        .experience-title {
+            color: #444;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .experience-period {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .experience-desc {
+            margin-bottom: 10px;
+        }
+
+        .achievements {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .achievements h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .achievements ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .achievements li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .achievements li::before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 4px solid #667eea;
+        }
+
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 8px 15px;
+            margin: 5px 0;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .project-item {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .project-title {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            text-align: center;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            background: white;
+            color: #4CAF50;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .skills-grid,
+            .stats-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>Dimas Ahza</h1>
+            <p>F&B Business Analyst • Digital Marketing Specialist • Financial Mentor</p>
+            <p style="font-size: 1em; margin-top: 15px;">Self-taught Professional dengan Real Market Experience</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card">
+            <h2 class="section-title">Portfolio Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div>Bulan Pengalaman F&B</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div>Bulan Office Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div>Klien Mentoring</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div>Online Customers</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        <div class="card">
+            <h2 class="section-title">Pengalaman Profesional</h2>
+            
+            <div class="experience-item">
+                <div class="experience-title">Junior F&B Business Analyst & Digital Sales</div>
+                <div class="experience-period">Januari 2024 - Agustus 2024 (8 bulan)</div>
+                <div class="experience-desc">
+                    Mengelola F&B business operations dari procurement hingga digital sales. Fokus pada learning curve yang cepat dalam revenue optimization melalui basic data analysis dan customer behavior observation.
+                </div>
+                <div class="achievements">
+                    <h4>Key Learning & Achievements:</h4>
+                    <ul>
+                        <li>Mengoptimalkan conversion rate online sales melalui trial-error dan customer feedback</li>
+                        <li>Membangun customer base dengan fokus pada repeat customers dan word-of-mouth</li>
+                        <li>Belajar implementasi basic AI tools untuk customer service dan inventory tracking</li>
+                        <li>Mengembangkan social media presence dengan organic growth strategy</li>
+                        <li>Membuat basic reporting system untuk daily sales monitoring</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-title">Office Administration & Data Management</div>
+                <div class="experience-period">2024 (3 bulan)</div>
+                <div class="experience-desc">
+                    Menangani administrative tasks, customer communication, dan data management dalam lingkungan corporate. Pengalaman ini mengasah kemampuan organizational skills dan professional communication.
+                </div>
+                <div class="achievements">
+                    <h4>Key Responsibilities:</h4>
+                    <ul>
+                        <li>Customer database management dan CRM maintenance</li>
+                        <li>Report generation dan data analysis untuk management</li>
+                        <li>Cross-departmental communication dan project coordination</li>
+                        <li>Document management dan filing system optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-title">Financial Guidance untuk Small Business Owners</div>
+                <div class="experience-period">2024 - Present</div>
+                <div class="experience-desc">
+                    Memberikan basic financial guidance dan business planning assistance untuk entrepreneur pemula. Learning experience dalam financial consulting sambil membantu pelaku UMKM local.
+                </div>
+                <div class="achievements">
+                    <h4>Learning Impact:</h4>
+                    <ul>
+                        <li>Membantu beberapa UMKM owner dengan basic cash flow planning</li>
+                        <li>Learning curve dalam financial analysis dan business advice</li>
+                        <li>Mengembangkan komunikasi skills dalam explaining financial concepts</li>
+                        <li>Building understanding tentang common challenges UMKM Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="card">
+            <h2 class="section-title">Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>🍽️ F&B Industry Expertise</h4>
+                    <span class="skill-item">Menu Development</span>
+                    <span class="skill-item">Cost Analysis</span>
+                    <span class="skill-item">Inventory Management</span>
+                    <span class="skill-item">Food Safety Standards</span>
+                    <span class="skill-item">Customer Service</span>
+                    <span class="skill-item">Vendor Management</span>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>📊 Digital Analytics</h4>
+                    <span class="skill-item">Google Analytics</span>
+                    <span class="skill-item">Social Media Insights</span>
+                    <span class="skill-item">Sales Performance Analysis</span>
+                    <span class="skill-item">Customer Behavior Analysis</span>
+                    <span class="skill-item">ROI Calculation</span>
+                    <span class="skill-item">Dashboard Creation</span>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>🤖 AI & Technology</h4>
+                    <span class="skill-item">ChatGPT for Business</span>
+                    <span class="skill-item">Canva AI</span>
+                    <span class="skill-item">Excel Advanced</span>
+                    <span class="skill-item">Google Workspace</span>
+                    <span class="skill-item">CRM Systems</span>
+                    <span class="skill-item">E-commerce Platforms</span>
+                </div>
+                
+                <div class="skill-category">
+                    <h4>💰 Financial Management</h4>
+                    <span class="skill-item">Cash Flow Analysis</span>
+                    <span class="skill-item">Business Planning</span>
+                    <span class="skill-item">Financial Modeling</span>
+                    <span class="skill-item">Budget Management</span>
+                    <span class="skill-item">Investment Analysis</span>
+                    <span class="skill-item">Financial Mentoring</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="card">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <div class="project-title">F&B Digital Transformation</div>
+                    <p><strong>Challenge:</strong> Traditional F&B business struggling with online presence dan digital sales.</p>
+                    <p><strong>Solution:</strong> Implemented comprehensive digital strategy dengan AI-powered customer service dan data analytics.</p>
+                    <p><strong>Result:</strong> 300% increase in online orders dan 70% customer retention rate.</p>
+                </div>
+                
+                <div class="project-item">
+                    <div class="project-title">UMKM Financial Literacy Program</div>
+                    <p><strong>Challenge:</strong> Local entrepreneurs lacking basic financial management skills.</p>
+                    <p><strong>Solution:</strong> Developed simplified financial templates dan conducted hands-on mentoring sessions.</p>
+                    <p><strong>Result:</strong> 5+ businesses improved their profit margins dan cash flow management.</p>
+                </div>
+                
+                <div class="project-item">
+                    <div class="project-title">AI-Powered Customer Service</div>
+                    <p><strong>Challenge:</strong> High volume customer inquiries affecting response time.</p>
+                    <p><strong>Solution:</strong> Integrated AI chatbot dengan human handover untuk complex cases.</p>
+                    <p><strong>Result:</strong> 60% reduction in response time dan 90% customer satisfaction rate.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Goals -->
+        <div class="card">
+            <h2 class="section-title">Next Learning Goals</h2>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <div class="project-title">🎯 Advanced Digital Marketing</div>
+                    <p>• Social Media Advertising (Facebook Ads, Instagram Ads)</p>
+                    <p>• Content Marketing Strategy</p>
+                    <p>• SEO & SEM Optimization</p>
+                    <p>• Email Marketing Automation</p>
+                </div>
+                
+                <div class="project-item">
+                    <div class="project-title">📈 Business Intelligence</div>
+                    <p>• Advanced Excel & Google Sheets</p>
+                    <p>• Business Intelligence Tools (Tableau, Power BI)</p>
+                    <p>• Predictive Analytics</p>
+                    <p>• Market Research Methodology</p>
+                </div>
+                
+                <div class="project-item">
+                    <div class="project-title">🍕 F&B Industry Deepening</div>
+                    <p>• Supply Chain Management</p>
+                    <p>• Restaurant Operations Management</p>
+                    <p>• Food Technology Trends</p>
+                    <p>• Sustainability in F&B</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="card">
+            <h2 class="section-title">What People Say</h2>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <p style="font-style: italic; margin-bottom: 15px;">"Dimas Ahza membantu saya memahami cash flow bisnis dan sekarang profit saya naik 40% dalam 3 bulan!"</p>
+                    <p><strong>- Yusuf, Owner UMKM</strong></p>
+                </div>
+                
+                <div class="project-item">
+                    <p style="font-style: italic; margin-bottom: 15px;">"Approach yang praktis dan mudah dipahami. Sangat membantu untuk entrepreneur pemula seperti saya."</p>
+                    <p><strong>- Budi, Food Truck Owner</strong></p>
+                </div>
+                
+                <div class="project-item">
+                    <p style="font-style: italic; margin-bottom: 15px;">"Digital strategy yang dibuat benar-benar meningkatkan online presence bisnis saya secara signifikan."</p>
+                    <p><strong>- Hamka, Catering Business</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-info">
+            <h3>Ready to Collaborate?</h3>
+            <p style="margin-bottom: 20px;">Mari diskusikan bagaimana pengalaman dan passion saya dapat berkontribusi untuk growth bisnis Anda</p>
+            <div class="contact-buttons">
+                <a href="https://wa.me/6285165674081" class="contact-btn">📱 WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
